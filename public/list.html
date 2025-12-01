@@ -1,0 +1,7 @@
+<!doctype html><html><body>
+<h2>Uploaded files:</h2>
+<script>
+fetch('/files').then(r=>r.json()).then(d=>{
+ document.body.innerHTML += d.map(x=> `<p>${x.originalName} - <a href="/download/${x.id}">download</a></p>`).join('');
+});
+</script></body></html>
